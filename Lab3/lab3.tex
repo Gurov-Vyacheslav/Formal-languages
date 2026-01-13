@@ -1,0 +1,507 @@
+\documentclass[a4paper,14pt]{extarticle}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,russian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage{float}
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+
+\begin{document}
+
+\begin{center}
+    \LARGE\textbf{Лабораторная работа №2} \\ 
+    \vspace{0.5cm}
+    \large\textbf{Гуров Вячеслав} \\
+    \textbf{Группа ИУ9-52Б} \\
+    \textbf{Вариант 8}
+\end{center}
+
+\vspace{1cm}
+
+\section*{Формулировка языка}
+{\large  
+Язык:
+\[
+L = \{ w_1 v w_2 \mid w_i \in \{a,b\}^+ \& (|w_1|_a = |w_2|_b) \& v \in (aa|bb)^+ \}
+\]
+}
+\section*{Детерминизм}
+\subsection*{Доказательство недетерминизма с помощью леммы о накачке}
+1) Пересечём язык с регулярным языком:
+\[
+(ab)^+ (aa(ab)^+ | (aa(ab)^+)^2)
+\]
+
+2) Накачка:
+Пусть $n \geq p$ - число накачки. \\
+$W = xy$, $W' = xz$ \\
+$x = (ab)^{n+1} aa (ab)^n$ \\
+$y = ab$ \\
+$z = abaa(ab)^{2n+4}$ \\
+
+\noindent\textbf{I.} Рассмотрим варианты накачки ($x = m_1 t_1 u t_2 m_2$), которые не будут ломать структуру регулярного выражения: \\
+1) Если $t_1 u t_2$ в первом блоке $(ab)^{n+1}$ ($t_1 t_2 = (ab)^k (ba)^l$ или $=(ba)^k (ab)^l$, $k+l \geq 1$), то при $i=0$ $|w_1|_a < |w_2|_b$ для $W$. \\
+2) Если $t_1 u t_2$ во втором блоке $(ab)^n$ ($t_1 t_2 = (ab)^k (ba)^l$ или $=(ba)^k (ab)^l$, $k+l \geq 1$), то при $i=0$ $|w_1|_a > |w_2|_b$ для $W$. \\
+3) Если $t_1$ в первом блоке $(ab)^{n+1}$, $t_2$ во втором блоке $(ab)^n$ ($t_1 t_2 = (ab)^k (ba)^l$ или $=(ba)^k (ab)^l$, $k+l \geq 1$), то при $i=0$ $|w_1|_a < |w_2|_b$ для $W'$. \\
+$\Rightarrow$ нельзя накачать $x$. \\
+
+\noindent\textbf{II.} Разобьём $x,y,z$ на подслова: $x = x_1 x_2 x_3$, $y = y_1 y_2 y_3$, $z = z_1 z_2 z_3$, $|x_2 x_3| \leq p$, $|x_2| > 0$. \\
+Так как $|x_2 x_3| \leq p$, то $x_2$ лежит во втором блоке $(ab)^n$: $x_2 = (ab)^k$ или $(ba)^k$. \\
+А т.к $y = ab$, то $y_2 = ab$ или пустое слово (если $y_2 = a$ или $b$, то при $i=3$ слово не будет принадлежать регулярному языку, т.к в слове не могут входить $aaa$ или $bbb$). \\
+В любом случае при $i=0$ количество $b$ во втором блоке уменьшается $|w_1|_a > |w_2|_b$ для $W = xy$. \\
+$\Rightarrow$ язык не является DCFL.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=1\textwidth]{pda.png}
+    \caption{Стековый автомат (PDA)}
+\end{figure}
+
+\subsection*{Разбор недетерминированных переходов}
+
+
+\subsection*{1. Переходы из состояния 1}
+
+\begin{center}
+\begin{tabular}{lcl}
+\textbf{Переход 1:} & по $a$ & $x/Ax$ в состояние 1 \\
+\textbf{Переход 2:} & по $a$ & (без операции) в состояние 2 \\
+\end{tabular}
+\end{center}
+\[
+a^n \rightarrow 
+\begin{cases}
+aaa(ab)^{n+1} & \text{(по переходу 1)} \\
+aa(ab)^n & \text{(по переходу 2)}
+\end{cases}
+\]
+
+\subsection*{2. Переходы из состояния 5}
+
+\begin{center}
+\begin{tabular}{lcl}
+\textbf{Переход 1:} & по $a$ & $x/Ax$ в состояние 1 \\
+\textbf{Переход 2:} & по $a$ & (без операции) в состояние 2 \\
+\end{tabular}
+\end{center}
+\[
+(ab)^n \rightarrow 
+\begin{cases}
+aaa(ab)^{n+1} & \text{(по переходу 1)} \\
+aa(ab)^n & \text{(по переходу 2)}
+\end{cases}
+\]
+
+\subsection*{3. Переходы из состояния 6}
+
+\begin{center}
+\begin{tabular}{lcl}
+\textbf{Переход 1:} & по $a$ & $x/Ax$ в состояние 1 \\
+\textbf{Переход 2:} & по $a$ & $z_0/z_0$ в состояние 3 \\
+\end{tabular}
+\end{center}
+\[
+b^n \rightarrow 
+\begin{cases}
+abbab & \text{(по переходу 1)} \\
+a & \text{(по переходу 2)}
+\end{cases}
+\]
+
+\subsection*{4. Переходы из состояния 6 (другой случай)}
+
+\begin{center}
+\begin{tabular}{lcl}
+\textbf{Переход 1:} & по $a$ & $x/Ax$ в состояние 1 \\
+\textbf{Переход 2:} & по $a$ & $A/A$ в состояние 7 \\
+\end{tabular}
+\end{center}
+\[
+(ab)^n bb \rightarrow 
+\begin{cases}
+abb(ab)^{n+1} & \text{(по переходу 1)} \\
+(ab)^n & \text{(по переходу 2)}
+\end{cases}
+\]
+
+\subsection*{5. Переходы из состояния 6 (случай с символом b)}
+
+\begin{center}
+\begin{tabular}{lcl}
+\textbf{Переход 1:} & по $b$ & $A/\varepsilon$ в состояние 8 \\
+\textbf{Переход 2:} & по $b$ & (без операции) в состояние 6 \\
+\end{tabular}
+\end{center}
+\[
+(ab)^n bb \rightarrow 
+\begin{cases}
+(ba)^n & \text{(по переходу 1)} \\
+bb(ab)^n & \text{(по переходу 2)}
+\end{cases}
+\]
+
+\subsection*{6. Переходы из состояния 10}
+
+\begin{center}
+\begin{tabular}{lcl}
+\textbf{Переход 1:} & по $b$ & $A/\varepsilon$ в состояние 8 \\
+\textbf{Переход 2:} & по $b$ & (без операции) в состояние 11 \\
+\end{tabular}
+\end{center}
+
+\[
+(ab)^n aa \rightarrow 
+\begin{cases}
+(ba)^n & \text{(по переходу 1)} \\
+bb(ab)^n & \text{(по переходу 2)}
+\end{cases}
+\]
+
+
+\newpage
+
+\section*{Беспрефиксность и LL-свойство}
+Рассмотрим слова из предыдущего пункта: \\
+$W = (ab)^{n+1} aa (ab)^{n+1}$ \\
+$w_1 = (ab)^{n+1}$ \\
+$v = aa$ \\
+$w_2 = (ab)^{n+1}$ \\
+$W' = (ab)^{n+1} aa (ab)^{n+1} aa (ab)^{2n+4}$ \\
+$w_1 = (ab)^{n+1} aa (ab)^{n+1}$ \\
+$v = aa$ \\
+$w_2 = (ab)^{2n+4}$ \\
+
+Как можно заметить, $W$ является префиксом $W'$ и $W, W'$ принадлежат языку $\Rightarrow$ язык не обладает префиксным свойством.
+
+В предыдущем пункте было показано, что язык недетерминированный. Так как LL-свойство требует детерминированности, можно сделать вывод, что язык не обладает LL-свойством.
+
+\section*{КС-грамматика}
+\begin{align*}
+S & \rightarrow A N B \mid M N K \\ 
+N & \rightarrow A N B \mid T \\ 
+A & \rightarrow a X \mid b A \\ 
+Y & \rightarrow a Y \mid \varepsilon \\
+B & \rightarrow a B \mid b Y \\ 
+X & \rightarrow b X \mid \varepsilon \\
+T & \rightarrow a a T \mid b b T \mid aa \mid bb \\
+M & \rightarrow b M \mid b \\ 
+K & \rightarrow a K \mid a
+\end{align*}
+\newpage
+
+\section*{LR(0)-аппроксимация}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=1\textwidth]{позиционный_автомат.png}
+    \caption{Позиционный автомат}
+\end{figure}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=1\textwidth]{LR(0).png}
+    \caption{Преобразованный позиционный автомат}
+\end{figure}
+\newpage
+
+Правила из LR(0)-аппроксимации:
+{\small
+\[
+\begin{array}{rcl}
+\langle 0,S,3 \rangle & \rightarrow & \langle 0,A,1 \rangle \langle 1,N,3 \rangle \langle 3,B,3 \rangle \\ 
+\langle 0,S,3 \rangle & \rightarrow & \langle 0,A,3 \rangle \langle 3,N,3 \rangle \langle 3,B,3 \rangle \\ 
+\langle 0,S,3 \rangle & \rightarrow & \langle 0,A,4 \rangle \langle 4,N,3 \rangle \langle 3,B,3 \rangle \\ 
+\langle 0,S,3 \rangle & \rightarrow & \langle 0,M,2 \rangle \langle 2,N,3 \rangle \langle 3,K,3 \rangle \\ 
+\langle 0,S,3 \rangle & \rightarrow & \langle 0,M,3 \rangle \langle 3,N,3 \rangle \langle 3,K,3 \rangle \\ 
+\langle 0,S,3 \rangle & \rightarrow & \langle 0,M,5 \rangle \langle 5,N,3 \rangle \langle 3,K,3 \rangle \\ 
+\langle 0,A,1 \rangle & \rightarrow & a \langle 1,X,1 \rangle \\ 
+\langle 0,A,1 \rangle & \rightarrow & b \langle 2,A,1 \rangle \\ 
+\langle 0,A,3 \rangle & \rightarrow & a \langle 1,X,3 \rangle \\ 
+\langle 0,A,3 \rangle & \rightarrow & b \langle 2,A,3 \rangle \\ 
+\langle 0,A,4 \rangle & \rightarrow & a \langle 1,X,4 \rangle \\ 
+\langle 0,A,4 \rangle & \rightarrow & b \langle 2,A,4 \rangle \\ 
+\langle 0,M,2 \rangle & \rightarrow & b \\ 
+\langle 0,M,3 \rangle & \rightarrow & b \langle 2,M,3 \rangle \\ 
+\langle 0,M,5 \rangle & \rightarrow & b \langle 2,M,5 \rangle \\ 
+\langle 1,A,3 \rangle & \rightarrow & a \langle 3,X,3 \rangle \\ 
+\langle 1,A,3 \rangle & \rightarrow & b \langle 4,A,3 \rangle \\ 
+\langle 1,N,3 \rangle & \rightarrow & \langle 1,T,3 \rangle \\ 
+\langle 1,N,3 \rangle & \rightarrow & \langle 1,A,3 \rangle \langle 3,N,3 \rangle \langle 3,B,3 \rangle \\ 
+\langle 1,T,3 \rangle & \rightarrow & aa \\ 
+\langle 1,T,3 \rangle & \rightarrow & bb \\ 
+\langle 1,T,3 \rangle & \rightarrow & aa \langle 3,T,3 \rangle \\ 
+\langle 1,T,3 \rangle & \rightarrow & bb \langle 3,T,3 \rangle \\ 
+\langle 1,X,1 \rangle & \rightarrow & \varepsilon \\ 
+\langle 1,X,3 \rangle & \rightarrow & b \langle 4,X,3 \rangle \\ 
+\langle 1,X,4 \rangle & \rightarrow & b \langle 4,X,4 \rangle \\ 
+\langle 2,A,1 \rangle & \rightarrow & a \langle 1,X,1 \rangle \\ 
+\langle 2,A,1 \rangle & \rightarrow & b \langle 5,A,1 \rangle \\ 
+\langle 2,A,3 \rangle & \rightarrow & a \langle 1,X,3 \rangle \\ 
+\langle 2,A,3 \rangle & \rightarrow & b \langle 5,A,3 \rangle \\ 
+\langle 2,A,4 \rangle & \rightarrow & a \langle 1,X,4 \rangle \\ 
+\langle 2,A,4 \rangle & \rightarrow & b \langle 5,A,4 \rangle \\ 
+\langle 2,M,3 \rangle & \rightarrow & b \langle 5,M,3 \rangle \\ 
+\langle 2,M,5 \rangle & \rightarrow & b \\ 
+\langle 2,N,3 \rangle & \rightarrow & \langle 2,T,3 \rangle \\ 
+\langle 2,N,3 \rangle & \rightarrow & \langle 2,A,1 \rangle \langle 1,N,3 \rangle \langle 3,B,3 \rangle \\ 
+\langle 2,N,3 \rangle & \rightarrow & \langle 2,A,3 \rangle \langle 3,N,3 \rangle \langle 3,B,3 \rangle \\ 
+\langle 2,N,3 \rangle & \rightarrow & \langle 2,A,4 \rangle \langle 3,N,3 \rangle \langle 3,B,3 \rangle \\ 
+\langle 2,T,3 \rangle & \rightarrow & aa \\ 
+\langle 2,T,3 \rangle & \rightarrow & bb \\ 
+\langle 2,T,3 \rangle & \rightarrow & aa \langle 3,T,3 \rangle \\ 
+\langle 2,T,3 \rangle & \rightarrow & bb \langle 3,T,3 \rangle \\ 
+\langle 3,A,3 \rangle & \rightarrow & a \langle 3,X,3 \rangle \\ 
+\langle 3,A,3 \rangle & \rightarrow & b \langle 3,A,3 \rangle \\ 
+\langle 3,B,3 \rangle & \rightarrow & b \langle 3,Y,3 \rangle \\ 
+\langle 3,B,3 \rangle & \rightarrow & a \langle 3,B,3 \rangle \\ 
+\langle 3,K,3 \rangle & \rightarrow & a \\ 
+\langle 3,K,3 \rangle & \rightarrow & a \langle 3,K,3 \rangle \\ 
+\langle 3,M,3 \rangle & \rightarrow & b \\ 
+\langle 3,M,3 \rangle & \rightarrow & b \langle 3,M,3 \rangle \\ 
+\langle 3,N,3 \rangle & \rightarrow & \langle 3,T,3 \rangle \\ 
+\langle 3,N,3 \rangle & \rightarrow & \langle 3,A,3 \rangle \langle 3,N,3 \rangle \langle 3,B,3 \rangle \\ 
+\end{array}
+\]
+\[
+\begin{array}{rcl}
+\langle 3,T,3 \rangle & \rightarrow & aa \\ 
+\langle 3,T,3 \rangle & \rightarrow & bb \\ 
+\langle 3,T,3 \rangle & \rightarrow & aa \langle 3,T,3 \rangle \\ 
+\langle 3,T,3 \rangle & \rightarrow & bb \langle 3,T,3 \rangle \\ 
+\langle 3,X,3 \rangle & \rightarrow & \varepsilon \\ 
+\langle 3,X,3 \rangle & \rightarrow & b \langle 3,X,3 \rangle \\ 
+\langle 3,Y,3 \rangle & \rightarrow & \varepsilon \\ 
+\langle 3,Y,3 \rangle & \rightarrow & a \langle 3,Y,3 \rangle \\ 
+\langle 4,A,3 \rangle & \rightarrow & a \langle 3,X,3 \rangle \\ 
+\langle 4,A,3 \rangle & \rightarrow & b \langle 3,A,3 \rangle \\ 
+\langle 4,N,3 \rangle & \rightarrow & \langle 4,T,3 \rangle \\ 
+\langle 4,N,3 \rangle & \rightarrow & \langle 4,A,3 \rangle \langle 3,N,3 \rangle \langle 3,B,3 \rangle \\ 
+\langle 4,T,3 \rangle & \rightarrow & aa \\ 
+\langle 4,T,3 \rangle & \rightarrow & bb \\ 
+\langle 4,T,3 \rangle & \rightarrow & aa \langle 3,T,3 \rangle \\ 
+\langle 4,T,3 \rangle & \rightarrow & bb \langle 3,T,3 \rangle \\ 
+\langle 4,X,3 \rangle & \rightarrow & b \langle 3,X,3 \rangle \\ 
+\langle 4,X,4 \rangle & \rightarrow & \varepsilon \\ 
+\langle 5,A,1 \rangle & \rightarrow & a \langle 1,X,1 \rangle \\ 
+\langle 5,A,3 \rangle & \rightarrow & a \langle 1,X,3 \rangle \\ 
+\langle 5,A,3 \rangle & \rightarrow & b \langle 3,A,3 \rangle \\ 
+\langle 5,A,4 \rangle & \rightarrow & a \langle 1,X,4 \rangle \\ 
+\langle 5,M,3 \rangle & \rightarrow & b \\ 
+\langle 5,M,3 \rangle & \rightarrow & b \langle 3,M,3 \rangle \\ 
+\langle 5,N,3 \rangle & \rightarrow & \langle 5,T,3 \rangle \\ 
+\langle 5,N,3 \rangle & \rightarrow & \langle 5,A,1 \rangle \langle 1,N,3 \rangle \langle 3,B,3 \rangle \\ 
+\langle 5,N,3 \rangle & \rightarrow & \langle 5,A,3 \rangle \langle 3,N,3 \rangle \langle 3,B,3 \rangle \\ 
+\langle 5,N,3 \rangle & \rightarrow & \langle 5,A,4 \rangle \langle 4,N,3 \rangle \langle 3,B,3 \rangle \\ 
+\langle 5,T,3 \rangle & \rightarrow & aa \\ 
+\langle 5,T,3 \rangle & \rightarrow & bb \\ 
+\langle 5,T,3 \rangle & \rightarrow & aa \langle 3,T,3 \rangle \\ 
+\langle 5,T,3 \rangle & \rightarrow & bb \langle 3,T,3 \rangle \\ 
+\end{array}
+\]
+}
+\newpage
+\section*{LL(1)-аппроксимация}
+Линеаризуем КС-грамматику:
+\[
+\begin{array}{rcl}
+S & \rightarrow & A N B \mid M N K \\ 
+N & \rightarrow & A N B \mid T \\ 
+A & \rightarrow & a_1 X \mid b_2 A \\ 
+Y & \rightarrow & a_3 Y \mid \varepsilon \\
+B & \rightarrow & a_4 B \mid b_5 Y \\ 
+X & \rightarrow & b_6 X \mid \varepsilon \\
+T & \rightarrow & a_7 a_8 T \mid b_9 b_{10} T \mid a_{11} a_{12} \mid b_{13} b_{14} \\
+M & \rightarrow & b_{15} M \mid b_{16} \\ 
+K & \rightarrow & a_{17} K \mid a_{18}
+\end{array}
+\]
+
+\noindent First, Follow и Last множества: \\
+First(G) = $\{b_1, a_2, b_{15}, b_{16}\}$ \\
+Last(G) = $\{b_5, a_3, a_{18}\}$ \\
+Follow(G) = 
+\begin{tabular}{|l|l|l|}
+\hline
+b1 & a2 & b1 \\
+a2 & a2, a7, a11 & b1,b6,b9,b13 \\
+a3 & a3, a4, a17, a18 & b5 \\
+a4 & a4 & b5 \\
+b5 & a3, a4, a17, a18 & b5 \\
+b6 & a2, a7, a11 & b1,b6,b9,b13 \\
+a7 & a8 &  \\
+a8 & a7,a11 & b9,b13 \\
+b9 &  & b10 \\
+b10 & a7,a11 & b9,b13 \\
+a11 & a12 &  \\
+a12 & a4,a17,a18 & b5 \\
+b13 &  & b14 \\
+b14 & a4,a17,a18 & b5 \\
+b15 &  & b15,b16 \\
+b16 & a2,a7,a11 & b1,b9,b13 \\
+a17 & a17,a18 &  \\
+a18 &  &  \\
+\hline
+\end{tabular}
+\newpage
+На их основе получаем следующий НКА:
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=1\textwidth]{LL(1)_big.png}
+    \caption{LL(1)-автомат}
+\end{figure}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=1\textwidth]{LL(1).png}
+    \caption{Минимизированный LL(1)-автомат}
+\end{figure}
+\newpage
+Правила из LL(1)-аппроксимации:
+{\small
+\[
+\begin{array}{rcl}
+\langle 0,S,5 \rangle & \rightarrow & \langle 0,A,1 \rangle \langle 1,N,4 \rangle \langle 4,B,5 \rangle \\ 
+\langle 0,S,5 \rangle & \rightarrow & \langle 0,A,1 \rangle \langle 1,N,5 \rangle \langle 5,B,5 \rangle \\ 
+\langle 0,S,5 \rangle & \rightarrow & \langle 0,A,2 \rangle \langle 2,N,4 \rangle \langle 4,B,5 \rangle \\ 
+\langle 0,S,5 \rangle & \rightarrow & \langle 0,A,2 \rangle \langle 2,N,5 \rangle \langle 5,B,5 \rangle \\ 
+\langle 0,S,5 \rangle & \rightarrow & \langle 0,A,3 \rangle \langle 3,N,4 \rangle \langle 4,B,5 \rangle \\ 
+\langle 0,S,5 \rangle & \rightarrow & \langle 0,A,3 \rangle \langle 3,N,5 \rangle \langle 5,B,5 \rangle \\ 
+\langle 0,S,5 \rangle & \rightarrow & \langle 0,A,4 \rangle \langle 4,N,5 \rangle \langle 5,B,5 \rangle \\ 
+\langle 0,S,5 \rangle & \rightarrow & \langle 0,A,5 \rangle \langle 5,N,5 \rangle \langle 5,B,5 \rangle \\ 
+\langle 0,S,5 \rangle & \rightarrow & \langle 0,M,1 \rangle \langle 1,N,4 \rangle \langle 4,K,5 \rangle \\ 
+\langle 0,S,5 \rangle & \rightarrow & \langle 0,M,1 \rangle \langle 1,N,5 \rangle \langle 5,K,5 \rangle \\ 
+\langle 0,S,5 \rangle & \rightarrow & \langle 0,M,3 \rangle \langle 3,N,4 \rangle \langle 4,K,5 \rangle \\ 
+\langle 0,S,5 \rangle & \rightarrow & \langle 0,M,3 \rangle \langle 3,N,5 \rangle \langle 5,K,5 \rangle \\ 
+\langle 0,S,5 \rangle & \rightarrow & \langle 0,M,4 \rangle \langle 4,N,5 \rangle \langle 5,K,5 \rangle \\ 
+\langle 0,S,5 \rangle & \rightarrow & \langle 0,M,5 \rangle \langle 5,N,5 \rangle \langle 5,K,5 \rangle \\ 
+\langle 0,A,1 \rangle & \rightarrow & a \langle 1,X,1 \rangle \\ 
+\langle 0,A,2 \rangle & \rightarrow & b \langle 1,A,2 \rangle \\ 
+\langle 0,A,3 \rangle & \rightarrow & a \langle 1,X,3 \rangle \\ 
+\langle 0,A,3 \rangle & \rightarrow & b \langle 1,A,3 \rangle \\ 
+\langle 0,A,4 \rangle & \rightarrow & a \langle 1,X,4 \rangle \\ 
+\langle 0,A,4 \rangle & \rightarrow & b \langle 1,A,4 \rangle \\ 
+\langle 0,A,5 \rangle & \rightarrow & a \langle 1,X,5 \rangle \\ 
+\langle 0,A,5 \rangle & \rightarrow & b \langle 1,A,5 \rangle \\ 
+\langle 0,M,1 \rangle & \rightarrow & b \\ 
+\langle 0,M,3 \rangle & \rightarrow & b \langle 1,M,3 \rangle \\ 
+\langle 0,M,4 \rangle & \rightarrow & b \langle 1,M,4 \rangle \\ 
+\langle 0,M,5 \rangle & \rightarrow & b \langle 1,M,5 \rangle \\ 
+\langle 1,A,2 \rangle & \rightarrow & a \langle 2,X,2 \rangle \\ 
+\langle 1,A,2 \rangle & \rightarrow & b \langle 3,A,2 \rangle \\ 
+\langle 1,A,3 \rangle & \rightarrow & a \langle 2,X,3 \rangle \\ 
+\langle 1,A,3 \rangle & \rightarrow & b \langle 3,A,3 \rangle \\ 
+\langle 1,A,4 \rangle & \rightarrow & a \langle 2,X,4 \rangle \\ 
+\langle 1,A,4 \rangle & \rightarrow & b \langle 3,A,4 \rangle \\ 
+\langle 1,A,5 \rangle & \rightarrow & a \langle 2,X,5 \rangle \\ 
+\langle 1,A,5 \rangle & \rightarrow & b \langle 3,A,5 \rangle \\ 
+\langle 1,M,3 \rangle & \rightarrow & b \\ 
+\langle 1,M,4 \rangle & \rightarrow & b \langle 3,M,4 \rangle \\ 
+\langle 1,M,5 \rangle & \rightarrow & b \langle 3,M,5 \rangle \\ 
+\langle 1,N,4 \rangle & \rightarrow & \langle 1,T,4 \rangle \\ 
+\langle 1,N,5 \rangle & \rightarrow & \langle 1,T,5 \rangle \\ 
+\langle 1,N,5 \rangle & \rightarrow & \langle 1,A,2 \rangle \langle 2,N,4 \rangle \langle 4,B,5 \rangle \\
+\langle 1,N,5 \rangle & \rightarrow & \langle 1,A,2 \rangle \langle 2,N,5 \rangle \langle 5,B,5 \rangle \\ 
+\langle 1,N,5 \rangle & \rightarrow & \langle 1,A,3 \rangle \langle 3,N,4 \rangle \langle 4,B,5 \rangle \\ 
+\langle 1,N,5 \rangle & \rightarrow & \langle 1,A,3 \rangle \langle 3,N,5 \rangle \langle 5,B,5 \rangle \\ 
+\langle 1,N,5 \rangle & \rightarrow & \langle 1,A,4 \rangle \langle 4,N,5 \rangle \langle 5,B,5 \rangle \\ 
+\langle 1,N,5 \rangle & \rightarrow & \langle 1,A,5 \rangle \langle 5,N,5 \rangle \langle 5,B,5 \rangle \\ 
+\]
+\newpage
+\[
+\begin{array}{rcl}
+\langle 1,T,4 \rangle & \rightarrow & aa \\ 
+\langle 1,T,4 \rangle & \rightarrow & bb \\ 
+\langle 1,T,5 \rangle & \rightarrow & aa \langle 4,T,5 \rangle \\ 
+\langle 1,T,5 \rangle & \rightarrow & bb \langle 4,T,5 \rangle \\ 
+\langle 1,X,1 \rangle & \rightarrow & \varepsilon \\ 
+\langle 1,X,3 \rangle & \rightarrow & b \langle 3,X,3 \rangle \\ 
+\langle 1,X,4 \rangle & \rightarrow & b \langle 3,X,4 \rangle \\ 
+\langle 1,X,5 \rangle & \rightarrow & b \langle 3,X,5 \rangle \\ 
+\langle 2,A,2 \rangle & \rightarrow & b \langle 3,A,2 \rangle \\ 
+\langle 2,A,3 \rangle & \rightarrow & b \langle 3,A,3 \rangle \\ 
+\langle 2,A,4 \rangle & \rightarrow & a \langle 4,X,4 \rangle \\ 
+\langle 2,A,4 \rangle & \rightarrow & b \langle 3,A,4 \rangle \\ 
+\langle 2,A,5 \rangle & \rightarrow & a \langle 4,X,5 \rangle \\ 
+\langle 2,A,5 \rangle & \rightarrow & b \langle 3,A,5 \rangle \\ 
+\langle 2,N,4 \rangle & \rightarrow & \langle 2,T,4 \rangle \\ 
+\langle 2,N,5 \rangle & \rightarrow & \langle 2,T,5 \rangle \\ 
+\langle 2,N,5 \rangle & \rightarrow & \langle 2,A,2 \rangle \langle 2,N,4 \rangle \langle 4,B,5 \rangle \\ 
+\langle 2,N,5 \rangle & \rightarrow & \langle 2,A,2 \rangle \langle 2,N,5 \rangle \langle 5,B,5 \rangle \\ 
+\langle 2,N,5 \rangle & \rightarrow & \langle 2,A,3 \rangle \langle 3,N,4 \rangle \langle 4,B,5 \rangle \\ 
+\langle 2,N,5 \rangle & \rightarrow & \langle 2,A,3 \rangle \langle 3,N,5 \rangle \langle 5,B,5 \rangle \\ 
+\langle 2,N,5 \rangle & \rightarrow & \langle 2,A,4 \rangle \langle 4,N,5 \rangle \langle 5,B,5 \rangle \\ 
+\langle 2,N,5 \rangle & \rightarrow & \langle 2,A,5 \rangle \langle 5,N,5 \rangle \langle 5,B,5 \rangle \\ 
+\langle 2,T,4 \rangle & \rightarrow & bb \\ 
+\langle 2,T,5 \rangle & \rightarrow & aa \\ 
+\langle 2,T,5 \rangle & \rightarrow & aa \langle 5,T,5 \rangle \\ 
+\langle 2,T,5 \rangle & \rightarrow & bb \langle 4,T,5 \rangle \\ 
+\langle 2,X,2 \rangle & \rightarrow & \varepsilon \\ 
+\langle 2,X,3 \rangle & \rightarrow & b \langle 3,X,3 \rangle \\ 
+\langle 2,X,4 \rangle & \rightarrow & b \langle 3,X,4 \rangle \\ 
+\langle 2,X,5 \rangle & \rightarrow & b \langle 3,X,5 \rangle \\ 
+\langle 3,A,2 \rangle & \rightarrow & a \langle 2,X,2 \rangle \\ 
+\langle 3,A,3 \rangle & \rightarrow & a \langle 2,X,3 \rangle \\ 
+\langle 3,A,4 \rangle & \rightarrow & a \langle 2,X,4 \rangle \\ 
+\langle 3,A,5 \rangle & \rightarrow & a \langle 2,X,5 \rangle \\ 
+\langle 3,A,5 \rangle & \rightarrow & b \langle 4,A,5 \rangle \\ 
+\langle 3,M,4 \rangle & \rightarrow & b \\ 
+\langle 3,M,5 \rangle & \rightarrow & b \langle 4,M,5 \rangle \\ 
+\langle 3,N,4 \rangle & \rightarrow & \langle 3,T,4 \rangle \\ 
+\langle 3,N,5 \rangle & \rightarrow & \langle 3,T,5 \rangle \\ 
+\langle 3,N,5 \rangle & \rightarrow & \langle 3,A,2 \rangle \langle 2,N,4 \rangle \langle 4,B,5 \rangle \\ 
+\langle 3,N,5 \rangle & \rightarrow & \langle 3,A,2 \rangle \langle 2,N,5 \rangle \langle 5,B,5 \rangle \\ 
+\langle 3,N,5 \rangle & \rightarrow & \langle 3,A,3 \rangle \langle 3,N,4 \rangle \langle 4,B,5 \rangle \\ 
+\langle 3,N,5 \rangle & \rightarrow & \langle 3,A,3 \rangle \langle 3,N,5 \rangle \langle 5,B,5 \rangle \\ 
+\langle 3,N,5 \rangle & \rightarrow & \langle 3,A,4 \rangle \langle 4,N,5 \rangle \langle 5,B,5 \rangle \\ 
+\langle 3,N,5 \rangle & \rightarrow & \langle 3,A,5 \rangle \langle 5,N,5 \rangle \langle 5,B,5 \rangle \\ 
+\]
+\newpage
+\[
+\begin{array}{rcl}
+\langle 3,T,4 \rangle & \rightarrow & aa \\ 
+\langle 3,T,5 \rangle & \rightarrow & bb \\ 
+\langle 3,T,5 \rangle & \rightarrow & aa \langle 4,T,5 \rangle \\ 
+\langle 3,T,5 \rangle & \rightarrow & bb \langle 5,T,5 \rangle \\ 
+\langle 3,X,3 \rangle & \rightarrow & \varepsilon \\ 
+\langle 3,X,4 \rangle & \rightarrow & b \langle 4,X,4 \rangle \\ 
+\langle 3,X,5 \rangle & \rightarrow & b \langle 4,X,5 \rangle \\ 
+\langle 4,A,5 \rangle & \rightarrow & a \langle 5,X,5 \rangle \\ 
+\langle 4,A,5 \rangle & \rightarrow & b \langle 5,A,5 \rangle \\ 
+\langle 4,B,5 \rangle & \rightarrow & b \langle 5,Y,5 \rangle \\ 
+\langle 4,B,5 \rangle & \rightarrow & a \langle 5,B,5 \rangle \\ 
+\langle 4,K,5 \rangle & \rightarrow & a \\ 
+\langle 4,K,5 \rangle & \rightarrow & a \langle 5,K,5 \rangle \\ 
+\langle 4,M,5 \rangle & \rightarrow & b \\ 
+\langle 4,M,5 \rangle & \rightarrow & b \langle 5,M,5 \rangle \\ 
+\langle 4,N,5 \rangle & \rightarrow & \langle 4,T,5 \rangle \\ 
+\langle 4,N,5 \rangle & \rightarrow & \langle 4,A,5 \rangle \langle 5,N,5 \rangle \langle 5,B,5 \rangle \\ 
+\langle 4,T,5 \rangle & \rightarrow & aa \\ 
+\langle 4,T,5 \rangle & \rightarrow & bb \\ 
+\langle 4,T,5 \rangle & \rightarrow & aa \langle 5,T,5 \rangle \\ 
+\langle 4,T,5 \rangle & \rightarrow & bb \langle 5,T,5 \rangle \\ 
+\langle 4,X,4 \rangle & \rightarrow & \varepsilon \\ 
+\langle 4,X,5 \rangle & \rightarrow & b \langle 5,X,5 \rangle \\ 
+\langle 5,A,5 \rangle & \rightarrow & a \langle 5,X,5 \rangle \\ 
+\langle 5,A,5 \rangle & \rightarrow & b \langle 5,A,5 \rangle \\ 
+\langle 5,B,5 \rangle & \rightarrow & b \langle 5,Y,5 \rangle \\ 
+\langle 5,B,5 \rangle & \rightarrow & a \langle 5,B,5 \rangle \\ 
+\langle 5,K,5 \rangle & \rightarrow & a \\ 
+\langle 5,K,5 \rangle & \rightarrow & a \langle 5,K,5 \rangle \\ 
+\langle 5,M,5 \rangle & \rightarrow & b \\ 
+\langle 5,M,5 \rangle & \rightarrow & b \langle 5,M,5 \rangle \\ 
+\langle 5,N,5 \rangle & \rightarrow & \langle 5,T,5 \rangle \\ 
+\langle 5,N,5 \rangle & \rightarrow & \langle 5,A,5 \rangle \langle 5,N,5 \rangle \langle 5,B,5 \rangle \\ 
+\langle 5,T,5 \rangle & \rightarrow & aa \\ 
+\langle 5,T,5 \rangle & \rightarrow & bb \\ 
+\langle 5,T,5 \rangle & \rightarrow & aa \langle 5,T,5 \rangle \\ 
+\langle 5,T,5 \rangle & \rightarrow & bb \langle 5,T,5 \rangle \\ 
+\langle 5,X,5 \rangle & \rightarrow & \varepsilon \\ 
+\langle 5,X,5 \rangle & \rightarrow & b \langle 5,X,5 \rangle \\ 
+\langle 5,Y,5 \rangle & \rightarrow & \varepsilon \\ 
+\langle 5,Y,5 \rangle & \rightarrow & a \langle 5,Y,5 \rangle \\ 
+\end{array}
+\]
+}
+
+\end{document}
+
