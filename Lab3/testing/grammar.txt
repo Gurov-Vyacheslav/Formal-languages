@@ -1,0 +1,20 @@
+S -> A N B
+S -> M N K 
+N -> A N B
+N -> T 
+A -> a X 
+A -> b A 
+Y -> a Y
+Y -> ε
+B -> a B
+B -> b Y
+X -> b X
+X -> ε
+T -> a a T
+T -> b b T
+T -> aa
+T -> bb
+M -> b M
+M -> b 
+K -> a K
+K -> a
